@@ -105,6 +105,22 @@ class SiteChecksTests(unittest.TestCase):
         self.mutate('sitemap.xml', '  <url><loc>https://www.digitaldoc.ro/en/</loc></url>', '')
         self.assert_issue('sitemap must contain exactly', geo=False)
 
+    def test_video_without_captions_is_rejected(self):
+        self.mutate('index.html', 'kind="captions"', 'kind="descriptions"')
+        self.assert_issue('video needs a captions track in the page language', geo=False)
+
+    def test_video_schema_mismatch_is_rejected(self):
+        self.mutate('index.html', '"name": "Digitaldoc într-un minut",', '"name": "Invented tour title",')
+        self.assert_issue('VideoObject name must match visible content', geo=False)
+
+    def test_video_transcript_drift_is_rejected(self):
+        self.mutate('en/index.html', 'Need to share?', 'Want to share?')
+        self.assert_issue('VideoObject transcript must match the visible transcript', geo=False)
+
+    def test_faq_schema_mismatch_is_rejected(self):
+        self.mutate('index.html', '"name": "Ce pot face gratuit în Digitaldoc?"', '"name": "Invented question?"')
+        self.assert_issue('FAQPage questions and answers must match the visible FAQ', geo=False)
+
 
 if __name__ == '__main__':
     unittest.main()

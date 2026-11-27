@@ -20,6 +20,16 @@ Digitaldoc este o aplicație de management documentar în cloud. Organizezi docu
 
 Un tur rapid al arborelui de foldere și al panoului lateral: organizezi, editezi, previzualizezi și partajezi documente.
 
+### Transcrierea videoclipului
+
+Descoperă Digitaldoc: spațiul de lucru în cloud unde documentele tale sunt organizate, editabile și gata de partajat.
+
+Totul începe cu arborele de foldere. Organizează-le pe client, dosar sau proiect și deschide sau închide orice ramură cu un singur clic. Fiecare element își arată starea dintr-o privire: verde pentru fișierele publicate, roșu pentru ciorne, plus semne clare pentru documentele semnate și blocate, PDF-uri și imagini. Clic dreapta pe un folder ca să creezi, copiezi, muți sau descarci. Sau selectează mai multe elemente și lucrează cu toate deodată.
+
+Dă clic pe un fișier, iar panoul lateral se deschide chiar lângă arbore, ca să nu pierzi niciodată firul. Filele lui îți pun totul la îndemână: proprietăți generale, câmpuri de completat, șablonul documentului și previzualizarea PDF în timp real.
+
+Vrei să partajezi? Fila Partajare creează rapid un link cu PIN și un cod QR. Trage de margine ca să redimensionezi panoul. Digitaldoc: documentele tale, organizate și la un clic distanță.
+
 ## Tot ce ai nevoie, fără complicații
 
 Funcționalități disponibile acum în platformă — construite pentru echipe care lucrează zilnic cu documente.
@@ -38,7 +48,7 @@ Editor vizual: text formatat, tabele, imagini, șabloane personalizabile și mod
 
 ### Partajare prin link
 
-Publică un fișier sau folder, copiază linkul și trimite-l. Destinatarii îl deschid în browser — fără cont.
+Publică un fișier sau folder, apoi trimite linkul sau arată codul QR. Destinatarii îl deschid în browser — fără cont.
 
 ### Autentificare sigură
 
@@ -106,7 +116,7 @@ Cont și autentificare Gratuit Creează un cont și autentifică-te cu Google sa
 
 ### Câmpuri document
 
-Fiecare tip de câmp se taxează separat. Selector imagini vine cu DigiStorage.
+Fiecare tip de câmp se taxează separat. Selector imagini și Încărcare imagine vin cu DigiStorage.
 
 Toate câmpurile plătite
 
@@ -150,9 +160,13 @@ Tabel Un tabel cu coloanele definite de tine; cei care completează documentul a
 
 ### DigiStorage
 
-Integrare stocare cloud, inclusiv câmpul Selector imagini.
+Imagini din stocarea ta cloud, direct în documente.
 
-DigiStorage + Selector imagini Conectează foldere DigiStorage și folosește Selector imagini pe documente. 15.00 RON
+Integrare DigiStorage Conectează-ți folderele din cloud. Abonamentul include ambele câmpuri de imagine: 25.00 RON
+
+Selector imagini Alege imagini dintr-o galerie importată dintr-un folder DigiStorage.
+
+Încărcare imagine Încarcă imagini direct în formular, inclusiv dintr-un link partajat. La salvare, ajung în folderul DigiStorage ales.
 
 ### Resurse
 
@@ -240,7 +254,7 @@ Editorul vizual de șabloane, previzualizarea PDF-urilor generate din șabloane,
 
 ### Destinatarii au nevoie de cont pentru a deschide un link?
 
-Destinatarii pot deschide în browser un fișier sau folder partajat, fără cont Digitaldoc. Creezi linkul în aplicație și îl trimiți persoanelor care trebuie să aibă acces. Verifică documentele incluse și opțiunile de partajare înainte de a distribui linkul.
+Destinatarii pot deschide în browser un fișier sau folder partajat, fără cont Digitaldoc. Creezi linkul în aplicație și îl trimiți persoanelor care trebuie să aibă acces sau le arăți codul QR al linkului. Verifică documentele incluse și opțiunile de partajare înainte de a distribui linkul.
 
 ### Cum se plătește utilizarea AI?
 

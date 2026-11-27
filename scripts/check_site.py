@@ -175,7 +175,8 @@ class Audit:
                     self.require(target is not None and target.is_file(), path,
                                  f'responsive image asset is missing: {reference}')
         for node in nodes:
-            attr = 'href' if node.tag in {'a', 'link'} else 'src' if node.tag in {'img', 'script', 'source'} else None
+            attr = ('href' if node.tag in {'a', 'link'} else 'src' if node.tag in {'img', 'script', 'source', 'track'}
+                    else 'poster' if node.tag == 'video' else None)
             reference = node.attrs.get(attr, '') if attr else ''
             if not reference or reference.startswith(('data:', 'mailto:', 'tel:')):
                 continue
@@ -263,6 +264,52 @@ class Audit:
                 targets = entry['sameAs'] if isinstance(entry['sameAs'], list) else [entry['sameAs']]
                 hrefs = {node.attrs.get('href') for node in nodes if node.tag == 'a' and node.visible()}
                 self.require(all(target in hrefs for target in targets), path, 'sameAs links must have visible source links')
+        self.videos(path, canonical, language, nodes, graph, visible)
+        self.faq_schema(path, nodes, graph)
+
+    def videos(self, path, canonical, language, nodes, graph, visible):
+        page_videos = [node for node in nodes if node.tag == 'video' and node.visible()]
+        entries = [entry for entry in graph if isinstance(entry, dict) and entry.get('@type') == 'VideoObject']
+        self.require(len(entries) == len(page_videos), path, 'each visible video needs one VideoObject')
+        for video in page_videos:
+            tracks = [node for node in video.walk() if node.tag == 'track' and node.attrs.get('kind') in {'captions', 'subtitles'}]
+            self.require(any(track.attrs.get('srclang') == language for track in tracks), path,
+                         'video needs a captions track in the page language')
+            for track in tracks:
+                target = self.local_target(urljoin(canonical, track.attrs.get('src', '')))
+                self.require(target is not None and target.is_file() and self.read(target).startswith('WEBVTT'),
+                             path, f'caption track must be a local WebVTT file: {track.attrs.get("src")}')
+        sources = {urljoin(canonical, node.attrs.get('src', '')) for video in page_videos
+                   for node in video.walk() if node.tag == 'source'}
+        posters = {urljoin(canonical, video.attrs.get('poster', '')) for video in page_videos}
+        transcript = normal(' '.join(node.public_text() for details in nodes
+                                     if details.tag == 'details' and 'tour-transcript' in details.attrs.get('class', '').split()
+                                     for node in details.walk() if node.tag == 'p'))
+        for entry in entries:
+            for key in ('name', 'description'):
+                self.require(isinstance(entry.get(key), str) and normal(entry[key]) in visible, path,
+                             f'VideoObject {key} must match visible content')
+            self.require(entry.get('contentUrl') in sources, path, 'VideoObject contentUrl must be a visible video source')
+            self.require(entry.get('thumbnailUrl') in posters, path, 'VideoObject thumbnailUrl must be the video poster')
+            self.require(bool(re.fullmatch(r'\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:\d{2}))?', str(entry.get('uploadDate', '')))),
+                         path, 'VideoObject needs an ISO 8601 uploadDate')
+            self.require(bool(re.fullmatch(r'PT(\d+H)?(\d+M)?\d+S', str(entry.get('duration', '')))), path,
+                         'VideoObject needs an ISO 8601 duration')
+            self.require(bool(transcript) and normal(entry.get('transcript', '')) == transcript, path,
+                         'VideoObject transcript must match the visible transcript')
+
+    def faq_schema(self, path, nodes, graph):
+        sections = [node for node in nodes if node.attrs.get('id') == 'faq']
+        visible_faq = []
+        for article in (node for section in sections for node in section.walk() if node.tag == 'article'):
+            question = next((node for node in article.walk() if node.tag == 'h3'), None)
+            answer = next((node for node in article.walk() if node.tag == 'p'), None)
+            if question and answer:
+                visible_faq.append((normal(question.public_text()), normal(answer.public_text())))
+        for entry in (entry for entry in graph if isinstance(entry, dict) and entry.get('@type') == 'FAQPage'):
+            pairs = [(normal(item.get('name', '')), normal(item.get('acceptedAnswer', {}).get('text', '')))
+                     for item in entry.get('mainEntity', []) if isinstance(item, dict)]
+            self.require(pairs == visible_faq, path, 'FAQPage questions and answers must match the visible FAQ')
 
     def seo_page(self, path, canonical, language):
         source = self.read(path)

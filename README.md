@@ -49,6 +49,9 @@ The hero uses checked-in responsive WebP images with the original PNG as its
 fallback and social preview. To regenerate the variants after replacing the
 screenshot, install `cwebp` and run `python3 scripts/optimize_images.py`, then
 rebuild. The original screenshot must remain at least 1024 pixels wide.
+The tour video's captions (`assets/video/*.vtt`) and its transcript
+(`tour.transcript` in the dictionaries) follow the narration scripts in
+`../../digitaldoc-promo/voice/`. Update both when the video is re-recorded.
 The optional Romanian font regeneration command and license details are in
 `assets/fonts/README.md`; ordinary builds require neither image nor font tools.
 

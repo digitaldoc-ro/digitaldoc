@@ -20,6 +20,16 @@ Digitaldoc is a cloud document management app. Organize documents in folders, up
 
 A quick tour of the folder tree and the side panel: organize, edit, preview, and share documents.
 
+### Video transcript
+
+Meet Digitaldoc: the cloud workspace where your documents stay organized, editable, and ready to share.
+
+Everything starts with the folder tree. Nest folders by client, case, or project, and expand or collapse any branch with a single click. Every item shows its status at a glance. Green for published files, red for drafts, with clear marks for signed and locked documents, PDFs, and images. Right-click a folder to create files and subfolders, copy, move, or download. Or select several items, and act on them all at once.
+
+Click a file, and the side panel opens right beside the tree, so you never lose your place. Its tabs keep everything in reach: general properties, fields to fill in, the document template, and a live PDF preview.
+
+Need to share? The Share tab creates a PIN-protected link and a QR code in seconds. Drag the edge to resize the panel to fit your work. Digitaldoc. Your documents, organized and one click away.
+
 ## Everything you need, without the clutter
 
 Features available in the platform today — built for teams that work with documents every day.
@@ -38,7 +48,7 @@ Upload, view, and download PDFs for free. Combine files in your chosen order int
 
 ### Share with a link
 
-Publish a file or folder, copy the share link, and send it. Recipients open it in the browser — no account required.
+Publish a file or folder, then send the share link or show its QR code. Recipients open it in the browser — no account required.
 
 ### Secure authentication
 
@@ -106,7 +116,7 @@ Account & sign-in Free Create an account and sign in with Google or a password.
 
 ### Document fields
 
-Each field type is billed separately. Image picker is part of DigiStorage.
+Each field type is billed separately. Image picker and Image upload are part of DigiStorage.
 
 All paid fields
 
@@ -150,9 +160,13 @@ Table input A table with columns you define; people filling the document add row
 
 ### DigiStorage
 
-Cloud storage integration, including the Image picker field.
+Images from your cloud storage, right inside your documents.
 
-DigiStorage + Image picker Connect DigiStorage folders and use Image picker on documents. 15.00 RON
+DigiStorage integration Connect your cloud folders. The subscription includes both image fields: 25.00 RON
+
+Image picker Choose images from a gallery imported from a DigiStorage folder.
+
+Image upload Upload images straight into the form, including from a share link. On save, they go to the DigiStorage folder you chose.
 
 ### Assets
 
@@ -240,7 +254,7 @@ The visual template editor, previews of PDFs generated from templates, certain f
 
 ### Do recipients need an account to open a shared link?
 
-Recipients can open a shared file or folder in their browser without a Digitaldoc account. Create the link in the app and send it to the people who need access. Check the included documents and sharing options before distributing the link.
+Recipients can open a shared file or folder in their browser without a Digitaldoc account. Create the link in the app and send it to the people who need access, or let them scan its QR code. Check the included documents and sharing options before distributing the link.
 
 ### How is AI usage billed?
 

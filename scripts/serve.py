@@ -18,7 +18,7 @@ CANONICAL_MARKDOWN = {
 
 
 class SiteHandler(SimpleHTTPRequestHandler):
-    extensions_map = {**SimpleHTTPRequestHandler.extensions_map, '.md': 'text/markdown'}
+    extensions_map = {**SimpleHTTPRequestHandler.extensions_map, '.md': 'text/markdown', '.vtt': 'text/vtt'}
 
     def accepts_gzip(self):
         preferences = {}

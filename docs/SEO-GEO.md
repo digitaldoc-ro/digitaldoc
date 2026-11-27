@@ -70,6 +70,56 @@ inclusion. `llms.txt` is a supplementary index for systems that choose to use it
 with no promised ranking or citation benefit. See [Google's AI features
 guidance](https://developers.google.com/search/docs/appearance/ai-features).
 
+## Update — 27 November 2026
+
+The one-minute tour video was added on 18 November, after the audit above.
+This pass gives it the same treatment as the rest of the page and records the
+public site's state. Changes are local until the next publish.
+
+- **Captions.** WebVTT tracks for both languages
+  (`assets/video/digitaldoc-tour.vtt`, `assets/video/digitaldoc-tour-ro.vtt`). Cue
+  text is the narration script in `../../digitaldoc-promo/voice/lines*.txt`. Cue
+  times come from the segment starts in `mix_audio.py` and the recorded segment
+  lengths. The scripts predate the audio and the published 63-second videos.
+  The page's captions track follows its language.
+- **Transcript.** A collapsible "Transcrierea videoclipului" / "Video transcript"
+  below the video, with the same narration text. It appears in the Markdown
+  copies and `llms-full.txt`, so retrieval systems can read what the video says.
+- **`VideoObject`.** Built from the visible tour section: name, description,
+  poster thumbnail, MP4 `contentUrl`, the transcript and the page language.
+  `duration` is read from the MP4 movie header at build time. `uploadDate`
+  (2026-11-18) is the date the tour was first published.
+- **`FAQPage`.** Generated from the visible FAQ questions and answers. Since
+  August 2023, Google shows FAQ rich results only for well-known government and
+  health sites. This markup describes the visible content for other consumers;
+  it is not expected to produce a Google rich result.
+- **Discovery.** `llms.txt` links the tour section.
+- **Checks.** The video needs a captions track in the page language, backed by a
+  local WebVTT file. `VideoObject` must match the visible title, description,
+  source, poster and transcript. `FAQPage` must match the visible FAQ. Four
+  mutation tests cover these (19 tests in total). The preview server serves
+  `.vtt` as `text/vtt`.
+- **Content.** DigiStorage pricing lists both image fields (Image picker and
+  Image upload) at 25 RON. Sharing copy mentions share-link QR codes.
+
+Verified locally: build and both artifact checks, 19 tests, a repeated build with
+identical output, and browser checks in both languages. Those checks covered the
+captions track (18 Romanian cues), the structured data types and the transcript
+at 390 px, with no overflow or console errors. The preview server does not
+answer byte-range requests, so seeking cannot be tested locally. Production
+returns 206 for ranges. Lighthouse was not re-run; it is not installed here.
+
+### Public site on 27 November 2026
+
+`https://www.digitaldoc.ro/` serves the 18 November build. HTTP→HTTPS,
+apex→`www`, `/en`→`/en/` and real 404s work. Three rules from the section below
+are not applied in production yet:
+
+- `/index.md` and `/en/index.md` return no `Link: …; rel="canonical"` header;
+- `/llms.txt` and `/llms-full.txt` return no `X-Robots-Tag: noindex`;
+- `/index.html` and `/en/index.html` answer 200 instead of redirecting to `/` and
+  `/en/` (the HTML canonical tag still names the preferred URL).
+
 ## Production HTTP rules
 
 The former runtime translator and the current pricing script initially shared

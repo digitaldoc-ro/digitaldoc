@@ -35,7 +35,9 @@ def translate(tree, dictionary, language):
                                ('data-i18n-aria-label', 'aria-label'),
                                ('data-i18n-alt', 'alt'),
                                ('data-i18n-src', 'src'),
-                               ('data-i18n-poster', 'poster')):
+                               ('data-i18n-poster', 'poster'),
+                               ('data-i18n-srclang', 'srclang'),
+                               ('data-i18n-label', 'label')):
             if marker in node.attrs:
                 node.attrs[target] = value_at(dictionary, node.attrs[marker])
         if 'data-i18n' in node.attrs:
@@ -53,6 +55,61 @@ def translate(tree, dictionary, language):
                 node.attrs['aria-current'] = 'page'
         if 'logo-link' in node.attrs.get('class', '').split():
             node.attrs['href'] = '/' + PAGES[language]
+
+
+def mp4_duration(path):
+    """ISO 8601 duration from the movie header, so schema follows the published file."""
+    data = path.read_bytes()
+
+    def boxes(start, end):
+        while start + 8 <= end:
+            size, kind = struct.unpack('>I4s', data[start:start + 8])
+            header = 8
+            if size == 1:
+                size, header = struct.unpack('>Q', data[start + 8:start + 16])[0], 16
+            elif size == 0:
+                size = end - start
+            if size < header:
+                break
+            yield kind, start + header, start + size
+            start += size
+
+    moov = next((start, end) for kind, start, end in boxes(0, len(data)) if kind == b'moov')
+    mvhd = next(start for kind, start, end in boxes(*moov) if kind == b'mvhd')
+    if data[mvhd] == 1:
+        timescale, duration = struct.unpack('>IQ', data[mvhd + 20:mvhd + 32])
+    else:
+        timescale, duration = struct.unpack('>II', data[mvhd + 12:mvhd + 20])
+    minutes, seconds = divmod(round(duration / timescale), 60)
+    return 'PT' + (f'{minutes}M' if minutes else '') + f'{seconds}S'
+
+
+def tour_video(main, url, organization):
+    """VideoObject built from the visible tour section and its transcript."""
+    tour = main.first(lambda n: n.attrs.get('id') == 'tour')
+    video = tour.first(lambda n: n.tag == 'video')
+    source = video.first(lambda n: n.tag == 'source')
+    transcript = tour.first(lambda n: n.tag == 'details')
+    return {'@type': 'VideoObject', '@id': url + '#tour-video',
+            'name': tour.first(lambda n: n.tag == 'h2').text_content(),
+            'description': tour.first(lambda n: n.tag == 'p').text_content(),
+            'thumbnailUrl': SITE + video.attrs['poster'].lstrip('/'),
+            'contentUrl': SITE + source.attrs['src'].lstrip('/'),
+            'uploadDate': video.attrs['data-upload-date'],
+            'duration': mp4_duration(ROOT / source.attrs['src'].lstrip('/')),
+            'inLanguage': video.first(lambda n: n.tag == 'track').attrs['srclang'],
+            'transcript': ' '.join(n.text_content() for n in transcript.all(lambda n: n.tag == 'p')),
+            'publisher': {'@id': organization['@id']}}
+
+
+def faq_page(main, url, language, webpage):
+    """FAQPage mirroring the visible questions and answers."""
+    faq = main.first(lambda n: n.attrs.get('id') == 'faq')
+    questions = [{'@type': 'Question', 'name': item.first(lambda n: n.tag == 'h3').text_content(),
+                  'acceptedAnswer': {'@type': 'Answer', 'text': item.first(lambda n: n.tag == 'p').text_content()}}
+                 for item in faq.all(lambda n: n.tag == 'article')]
+    return {'@type': 'FAQPage', '@id': url + '#faq', 'inLanguage': language,
+            'isPartOf': {'@id': webpage['@id']}, 'mainEntity': questions}
 
 
 def metadata(tree, dictionary, language, url):
@@ -75,13 +132,16 @@ def metadata(tree, dictionary, language, url):
                 'inLanguage': ['ro', 'en'], 'screenshot': image,
                 'featureList': [n.text_content() for n in features.all(lambda n: n.tag == 'h3')],
                 'publisher': {'@id': organization['@id']}}
+    video = tour_video(main, url, organization)
     webpage = {'@type': 'WebPage', '@id': url + '#webpage', 'url': url,
                'name': title, 'description': description, 'inLanguage': language,
                'isPartOf': {'@id': website['@id']},
                'mainEntity': {'@id': software['@id']},
+               'video': {'@id': video['@id']},
                'publisher': {'@id': organization['@id']}}
     graph = json.dumps({'@context': 'https://schema.org',
-                        '@graph': [organization, website, webpage, software]},
+                        '@graph': [organization, website, webpage, software, video,
+                                   faq_page(main, url, language, webpage)]},
                        ensure_ascii=False, indent=2).replace('</', '<\\/')
     lines = [f'<title>{escape(title)}</title>',
              f'<meta name="description" content="{escape(description, quote=True)}">',
@@ -175,7 +235,8 @@ def build():
           '## Pages / Pagini\n\n' + '\n'.join(entries) + '\n\n'
           '## Product sections / Secțiuni\n\n'
           + '\n'.join(f'- [{label}]({SITE}#{anchor})' for label, anchor in
-                      [('Despre Digitaldoc', 'about-digitaldoc'), ('Funcționalități', 'features'),
+                      [('Despre Digitaldoc', 'about-digitaldoc'), ('Tur video și transcriere', 'tour'),
+                       ('Funcționalități', 'features'),
                        ('Prețuri și limite', 'pricing'), ('Întrebări frecvente', 'faq'), ('Contact', 'contact')])
           + '\n\n## Additional resources\n\n'
           f'- [Complete text]({SITE}llms-full.txt): generated copies of both visible HTML pages.\n'

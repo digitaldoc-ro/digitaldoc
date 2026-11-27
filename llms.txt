@@ -12,6 +12,7 @@
 ## Product sections / Secțiuni
 
 - [Despre Digitaldoc](https://www.digitaldoc.ro/#about-digitaldoc)
+- [Tur video și transcriere](https://www.digitaldoc.ro/#tour)
 - [Funcționalități](https://www.digitaldoc.ro/#features)
 - [Prețuri și limite](https://www.digitaldoc.ro/#pricing)
 - [Întrebări frecvente](https://www.digitaldoc.ro/#faq)

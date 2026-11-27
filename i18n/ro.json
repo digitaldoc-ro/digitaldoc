@@ -42,7 +42,19 @@
     "subtitle": "Un tur rapid al arborelui de foldere și al panoului lateral: organizezi, editezi, previzualizezi și partajezi documente.",
     "videoLabel": "Video de prezentare Digitaldoc: arborele de foldere și panoul lateral",
     "video": "/assets/video/digitaldoc-tour-ro.mp4",
-    "poster": "/assets/video/digitaldoc-tour-ro-poster.jpg"
+    "poster": "/assets/video/digitaldoc-tour-ro-poster.jpg",
+    "captions": {
+      "src": "/assets/video/digitaldoc-tour-ro.vtt",
+      "lang": "ro",
+      "label": "Română"
+    },
+    "transcript": {
+      "title": "Transcrierea videoclipului",
+      "p1": "Descoperă Digitaldoc: spațiul de lucru în cloud unde documentele tale sunt organizate, editabile și gata de partajat.",
+      "p2": "Totul începe cu arborele de foldere. Organizează-le pe client, dosar sau proiect și deschide sau închide orice ramură cu un singur clic. Fiecare element își arată starea dintr-o privire: verde pentru fișierele publicate, roșu pentru ciorne, plus semne clare pentru documentele semnate și blocate, PDF-uri și imagini. Clic dreapta pe un folder ca să creezi, copiezi, muți sau descarci. Sau selectează mai multe elemente și lucrează cu toate deodată.",
+      "p3": "Dă clic pe un fișier, iar panoul lateral se deschide chiar lângă arbore, ca să nu pierzi niciodată firul. Filele lui îți pun totul la îndemână: proprietăți generale, câmpuri de completat, șablonul documentului și previzualizarea PDF în timp real.",
+      "p4": "Vrei să partajezi? Fila Partajare creează rapid un link cu PIN și un cod QR. Trage de margine ca să redimensionezi panoul. Digitaldoc: documentele tale, organizate și la un clic distanță."
+    }
   },
   "features": {
     "title": "Tot ce ai nevoie, fără complicații",
@@ -61,7 +73,7 @@
     },
     "sharing": {
       "title": "Partajare prin link",
-      "desc": "Publică un fișier sau folder, copiază linkul și trimite-l. Destinatarii îl deschid în browser — fără cont."
+      "desc": "Publică un fișier sau folder, apoi trimite linkul sau arată codul QR. Destinatarii îl deschid în browser — fără cont."
     },
     "auth": {
       "title": "Autentificare sigură",
@@ -123,12 +135,12 @@
       },
       "fields": {
         "title": "Câmpuri document",
-        "description": "Fiecare tip de câmp se taxează separat. Selector imagini vine cu DigiStorage.",
+        "description": "Fiecare tip de câmp se taxează separat. Selector imagini și Încărcare imagine vin cu DigiStorage.",
         "selectAll": "Toate câmpurile plătite"
       },
       "digiStorage": {
         "title": "DigiStorage",
-        "description": "Integrare stocare cloud, inclusiv câmpul Selector imagini."
+        "description": "Imagini din stocarea ta cloud, direct în documente."
       },
       "assets": {
         "title": "Resurse",
@@ -177,8 +189,18 @@
         "desc": "Creează un cont și autentifică-te cu Google sau cu parolă."
       },
       "digiStorage": {
-        "title": "DigiStorage + Selector imagini",
-        "desc": "Conectează foldere DigiStorage și folosește Selector imagini pe documente."
+        "title": "Integrare DigiStorage",
+        "desc": "Conectează-ți folderele din cloud. Abonamentul include ambele câmpuri de imagine:",
+        "includes": {
+          "imagePicker": {
+            "title": "Selector imagini",
+            "desc": "Alege imagini dintr-o galerie importată dintr-un folder DigiStorage."
+          },
+          "imageUpload": {
+            "title": "Încărcare imagine",
+            "desc": "Încarcă imagini direct în formular, inclusiv dintr-un link partajat. La salvare, ajung în folderul DigiStorage ales."
+          }
+        }
       },
       "assets": {
         "title": "Resurse statice",
@@ -359,7 +381,7 @@
     },
     "sharing": {
       "question": "Destinatarii au nevoie de cont pentru a deschide un link?",
-      "answer": "Destinatarii pot deschide în browser un fișier sau folder partajat, fără cont Digitaldoc. Creezi linkul în aplicație și îl trimiți persoanelor care trebuie să aibă acces. Verifică documentele incluse și opțiunile de partajare înainte de a distribui linkul."
+      "answer": "Destinatarii pot deschide în browser un fișier sau folder partajat, fără cont Digitaldoc. Creezi linkul în aplicație și îl trimiți persoanelor care trebuie să aibă acces sau le arăți codul QR al linkului. Verifică documentele incluse și opțiunile de partajare înainte de a distribui linkul."
     },
     "ai": {
       "question": "Cum se plătește utilizarea AI?",

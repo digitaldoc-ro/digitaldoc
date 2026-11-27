@@ -572,6 +572,27 @@
       background: #0b1220;
     }
 
+    .tour-transcript {
+      max-width: 960px;
+      margin: 1.25rem auto 0;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .tour-transcript summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--brand);
+    }
+
+    .tour-transcript p {
+      margin-top: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
     .features-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -763,6 +784,15 @@
       font-size: 0.82rem;
       color: var(--text-muted);
       line-height: 1.4;
+    }
+
+    .pricing-includes {
+      padding-inline-start: 1.8rem;
+    }
+
+    .pricing-includes .pricing-option {
+      border-top: none;
+      padding: 0.3rem 0;
     }
 
     .pricing-option__price {
@@ -1280,9 +1310,26 @@
           height="1080"
           data-i18n-aria-label="tour.videoLabel"
           aria-label="Video de prezentare Digitaldoc: arborele de foldere și panoul lateral"
+          data-upload-date="2026-11-18"
         >
           <source src="/assets/video/digitaldoc-tour-ro.mp4" data-i18n-src="tour.video" type="video/mp4">
+          <track
+            kind="captions"
+            src="/assets/video/digitaldoc-tour-ro.vtt"
+            data-i18n-src="tour.captions.src"
+            srclang="ro"
+            data-i18n-srclang="tour.captions.lang"
+            label="Română"
+            data-i18n-label="tour.captions.label"
+          >
         </video>
+        <details class="tour-transcript" id="tour-transcript">
+          <summary data-i18n="tour.transcript.title">Transcrierea videoclipului</summary>
+          <p data-i18n="tour.transcript.p1">Descoperă Digitaldoc: spațiul de lucru în cloud unde documentele tale sunt organizate, editabile și gata de partajat.</p>
+          <p data-i18n="tour.transcript.p2">Totul începe cu arborele de foldere. Organizează-le pe client, dosar sau proiect și deschide sau închide orice ramură cu un singur clic. Fiecare element își arată starea dintr-o privire: verde pentru fișierele publicate, roșu pentru ciorne, plus semne clare pentru documentele semnate și blocate, PDF-uri și imagini. Clic dreapta pe un folder ca să creezi, copiezi, muți sau descarci. Sau selectează mai multe elemente și lucrează cu toate deodată.</p>
+          <p data-i18n="tour.transcript.p3">Dă clic pe un fișier, iar panoul lateral se deschide chiar lângă arbore, ca să nu pierzi niciodată firul. Filele lui îți pun totul la îndemână: proprietăți generale, câmpuri de completat, șablonul documentului și previzualizarea PDF în timp real.</p>
+          <p data-i18n="tour.transcript.p4">Vrei să partajezi? Fila Partajare creează rapid un link cu PIN și un cod QR. Trage de margine ca să redimensionezi panoul. Digitaldoc: documentele tale, organizate și la un clic distanță.</p>
+        </details>
       </div>
     </section>
 
@@ -1319,7 +1366,7 @@
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
             </div>
             <h3 data-i18n="features.sharing.title">Partajare prin link</h3>
-            <p data-i18n="features.sharing.desc">Publică un fișier sau folder, copiază linkul și trimite-l. Destinatarii îl deschid în browser — fără cont.</p>
+            <p data-i18n="features.sharing.desc">Publică un fișier sau folder, apoi trimite linkul sau arată codul QR. Destinatarii îl deschid în browser — fără cont.</p>
           </article>
           <article class="feature-card" id="authentication">
             <div class="feature-icon" aria-hidden="true">
@@ -1457,7 +1504,7 @@
 
           <div class="pricing-group" data-feature-group="fields">
             <h3 data-i18n="pricing.groups.fields.title">Câmpuri document</h3>
-            <p data-i18n="pricing.groups.fields.description">Fiecare tip de câmp se taxează separat. Selector imagini vine cu DigiStorage.</p>
+            <p data-i18n="pricing.groups.fields.description">Fiecare tip de câmp se taxează separat. Selector imagini și Încărcare imagine vin cu DigiStorage.</p>
             <label class="pricing-option pricing-option--master">
               <input type="checkbox" id="pricing-select-all-fields" data-pricing-select-all="fields">
               <span class="pricing-option__body">
@@ -1628,15 +1675,31 @@
 
           <div class="pricing-group" data-feature-group="digiStorage">
             <h3 data-i18n="pricing.groups.digiStorage.title">DigiStorage</h3>
-            <p data-i18n="pricing.groups.digiStorage.description">Integrare stocare cloud, inclusiv câmpul Selector imagini.</p>
+            <p data-i18n="pricing.groups.digiStorage.description">Imagini din stocarea ta cloud, direct în documente.</p>
             <label class="pricing-option" data-feature-code="digiStorage">
-              <input type="checkbox" data-pricing-addon data-group="modules" data-amount-minor="1500">
+              <input type="checkbox" data-pricing-addon data-group="modules" data-amount-minor="2500">
               <span class="pricing-option__body">
-                <span class="pricing-option__title" data-i18n="pricing.modules.digiStorage.title">DigiStorage + Selector imagini</span>
-                <span class="pricing-option__desc" data-i18n="pricing.modules.digiStorage.desc">Conectează foldere DigiStorage și folosește Selector imagini pe documente.</span>
+                <span class="pricing-option__title" data-i18n="pricing.modules.digiStorage.title">Integrare DigiStorage</span>
+                <span class="pricing-option__desc" data-i18n="pricing.modules.digiStorage.desc">Conectează-ți folderele din cloud. Abonamentul include ambele câmpuri de imagine:</span>
               </span>
-              <span class="pricing-option__price">15.00 RON</span>
+              <span class="pricing-option__price">25.00 RON</span>
             </label>
+            <div class="pricing-includes">
+              <label class="pricing-option pricing-option--free">
+                <input type="checkbox" checked disabled>
+                <span class="pricing-option__body">
+                  <span class="pricing-option__title" data-i18n="pricing.modules.digiStorage.includes.imagePicker.title">Selector imagini</span>
+                  <span class="pricing-option__desc" data-i18n="pricing.modules.digiStorage.includes.imagePicker.desc">Alege imagini dintr-o galerie importată dintr-un folder DigiStorage.</span>
+                </span>
+              </label>
+              <label class="pricing-option pricing-option--free">
+                <input type="checkbox" checked disabled>
+                <span class="pricing-option__body">
+                  <span class="pricing-option__title" data-i18n="pricing.modules.digiStorage.includes.imageUpload.title">Încărcare imagine</span>
+                  <span class="pricing-option__desc" data-i18n="pricing.modules.digiStorage.includes.imageUpload.desc">Încarcă imagini direct în formular, inclusiv dintr-un link partajat. La salvare, ajung în folderul DigiStorage ales.</span>
+                </span>
+              </label>
+            </div>
           </div>
 
           <div class="pricing-group" data-feature-group="assets">
@@ -1835,7 +1898,7 @@
           </article>
           <article id="faq-sharing">
             <h3 data-i18n="faq.sharing.question">Destinatarii au nevoie de cont pentru a deschide un link?</h3>
-            <p data-i18n="faq.sharing.answer">Destinatarii pot deschide în browser un fișier sau folder partajat, fără cont Digitaldoc. Creezi linkul în aplicație și îl trimiți persoanelor care trebuie să aibă acces. Verifică documentele incluse și opțiunile de partajare înainte de a distribui linkul.</p>
+            <p data-i18n="faq.sharing.answer">Destinatarii pot deschide în browser un fișier sau folder partajat, fără cont Digitaldoc. Creezi linkul în aplicație și îl trimiți persoanelor care trebuie să aibă acces sau le arăți codul QR al linkului. Verifică documentele incluse și opțiunile de partajare înainte de a distribui linkul.</p>
           </article>
           <article id="faq-ai">
             <h3 data-i18n="faq.ai.question">Cum se plătește utilizarea AI?</h3>

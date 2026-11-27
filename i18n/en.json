@@ -42,7 +42,19 @@
     "subtitle": "A quick tour of the folder tree and the side panel: organize, edit, preview, and share documents.",
     "videoLabel": "Digitaldoc product tour: the folder tree and the side panel",
     "video": "/assets/video/digitaldoc-tour.mp4",
-    "poster": "/assets/video/digitaldoc-tour-poster.jpg"
+    "poster": "/assets/video/digitaldoc-tour-poster.jpg",
+    "captions": {
+      "src": "/assets/video/digitaldoc-tour.vtt",
+      "lang": "en",
+      "label": "English"
+    },
+    "transcript": {
+      "title": "Video transcript",
+      "p1": "Meet Digitaldoc: the cloud workspace where your documents stay organized, editable, and ready to share.",
+      "p2": "Everything starts with the folder tree. Nest folders by client, case, or project, and expand or collapse any branch with a single click. Every item shows its status at a glance. Green for published files, red for drafts, with clear marks for signed and locked documents, PDFs, and images. Right-click a folder to create files and subfolders, copy, move, or download. Or select several items, and act on them all at once.",
+      "p3": "Click a file, and the side panel opens right beside the tree, so you never lose your place. Its tabs keep everything in reach: general properties, fields to fill in, the document template, and a live PDF preview.",
+      "p4": "Need to share? The Share tab creates a PIN-protected link and a QR code in seconds. Drag the edge to resize the panel to fit your work. Digitaldoc. Your documents, organized and one click away."
+    }
   },
   "features": {
     "title": "Everything you need, without the clutter",
@@ -61,7 +73,7 @@
     },
     "sharing": {
       "title": "Share with a link",
-      "desc": "Publish a file or folder, copy the share link, and send it. Recipients open it in the browser — no account required."
+      "desc": "Publish a file or folder, then send the share link or show its QR code. Recipients open it in the browser — no account required."
     },
     "auth": {
       "title": "Secure authentication",
@@ -123,12 +135,12 @@
       },
       "fields": {
         "title": "Document fields",
-        "description": "Each field type is billed separately. Image picker is part of DigiStorage.",
+        "description": "Each field type is billed separately. Image picker and Image upload are part of DigiStorage.",
         "selectAll": "All paid fields"
       },
       "digiStorage": {
         "title": "DigiStorage",
-        "description": "Cloud storage integration, including the Image picker field."
+        "description": "Images from your cloud storage, right inside your documents."
       },
       "assets": {
         "title": "Assets",
@@ -177,8 +189,18 @@
         "desc": "Create an account and sign in with Google or a password."
       },
       "digiStorage": {
-        "title": "DigiStorage + Image picker",
-        "desc": "Connect DigiStorage folders and use Image picker on documents."
+        "title": "DigiStorage integration",
+        "desc": "Connect your cloud folders. The subscription includes both image fields:",
+        "includes": {
+          "imagePicker": {
+            "title": "Image picker",
+            "desc": "Choose images from a gallery imported from a DigiStorage folder."
+          },
+          "imageUpload": {
+            "title": "Image upload",
+            "desc": "Upload images straight into the form, including from a share link. On save, they go to the DigiStorage folder you chose."
+          }
+        }
       },
       "assets": {
         "title": "Static assets",
@@ -359,7 +381,7 @@
     },
     "sharing": {
       "question": "Do recipients need an account to open a shared link?",
-      "answer": "Recipients can open a shared file or folder in their browser without a Digitaldoc account. Create the link in the app and send it to the people who need access. Check the included documents and sharing options before distributing the link."
+      "answer": "Recipients can open a shared file or folder in their browser without a Digitaldoc account. Create the link in the app and send it to the people who need access, or let them scan its QR code. Check the included documents and sharing options before distributing the link."
     },
     "ai": {
       "question": "How is AI usage billed?",
