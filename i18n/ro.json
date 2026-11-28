@@ -284,6 +284,10 @@
         "title": "Disclaimer",
         "desc": "Notă legală sau informativă pe formular (doar afișare)."
       },
+      "LINK": {
+        "title": "Link",
+        "desc": "Buton care deschide o adresă web într-o filă nouă (doar afișare)."
+      },
       "PICKER": {
         "title": "Selector",
         "desc": "Listă derulantă pentru a alege o singură opțiune."

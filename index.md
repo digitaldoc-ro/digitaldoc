@@ -140,6 +140,8 @@ Titlu Titlu de secțiune afișat pe formular (doar afișare). 2.50 RON
 
 Disclaimer Notă legală sau informativă pe formular (doar afișare). 2.50 RON
 
+Link Buton care deschide o adresă web într-o filă nouă (doar afișare). 2.50 RON
+
 Selector Listă derulantă pentru a alege o singură opțiune. 2.50 RON
 
 Selector pe niveluri Liste derulante în cascadă pentru alegeri ierarhice. 2.50 RON

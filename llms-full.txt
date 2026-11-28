@@ -140,6 +140,8 @@ Titlu Titlu de secțiune afișat pe formular (doar afișare). 2.50 RON
 
 Disclaimer Notă legală sau informativă pe formular (doar afișare). 2.50 RON
 
+Link Buton care deschide o adresă web într-o filă nouă (doar afișare). 2.50 RON
+
 Selector Listă derulantă pentru a alege o singură opțiune. 2.50 RON
 
 Selector pe niveluri Liste derulante în cascadă pentru alegeri ierarhice. 2.50 RON
@@ -416,6 +418,8 @@ Date Date picker for deadlines, birthdays, and schedules. 2.50 RON
 Title Section heading shown on the form (display only). 2.50 RON
 
 Disclaimer Legal or info notice shown on the form (display only). 2.50 RON
+
+Link Button that opens a web address in a new tab (display only). 2.50 RON
 
 Picker Dropdown to choose one option from a list. 2.50 RON
 

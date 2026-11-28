@@ -140,6 +140,8 @@ Title Section heading shown on the form (display only). 2.50 RON
 
 Disclaimer Legal or info notice shown on the form (display only). 2.50 RON
 
+Link Button that opens a web address in a new tab (display only). 2.50 RON
+
 Picker Dropdown to choose one option from a list. 2.50 RON
 
 Multi-level picker Cascading dropdowns for hierarchical choices. 2.50 RON

@@ -284,6 +284,10 @@
         "title": "Disclaimer",
         "desc": "Legal or info notice shown on the form (display only)."
       },
+      "LINK": {
+        "title": "Link",
+        "desc": "Button that opens a web address in a new tab (display only)."
+      },
       "PICKER": {
         "title": "Picker",
         "desc": "Dropdown to choose one option from a list."
